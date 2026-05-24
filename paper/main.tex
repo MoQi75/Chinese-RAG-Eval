@@ -1,0 +1,47 @@
+\documentclass[runningheads]{llncs}
+
+\usepackage{cmap}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{float}
+\usepackage{cite}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\linespread{1.03}
+\setlength{\textfloatsep}{7pt plus 1pt minus 1pt}
+\setlength{\floatsep}{7pt plus 1pt minus 1pt}
+\setlength{\intextsep}{7pt plus 1pt minus 1pt}
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\belowcaptionskip}{3pt}
+
+\title{Valid Citations, Weak Grounding: Disentangling Evaluation Signals in Chinese RAG}
+\titlerunning{Valid Citations, Weak Grounding}
+
+\author{Anonymous Authors}
+\authorrunning{Anonymous Authors}
+\institute{Anonymous Affiliation}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Evaluation of retrieval-augmented generation (RAG) often treats citation presence and citation identifier validity as reliability signals. However, valid citation IDs may capture format compliance rather than evidence grounding. This paper presents a diagnostic study of this gap in Chinese RAG by disentangling answer matching, abstention, citation presence, and citation validity. We evaluate Qwen3.5-Flash and DeepSeek-Chat on the full 5,176-example ChronoQA split under clean, no-evidence, and controlled-noisy settings. The controlled-noisy setting preserves the question, prompt format, and legal passage ID space, while replacing the evidence content with mismatched passages. Both models answer and cite frequently under clean evidence and mostly abstain when no evidence is provided. Under controlled-noisy evidence, however, both models still almost always abstain, and when citation markers are produced they are formally valid. Citation Presence reaches 0.5313 for Qwen3.5-Flash and 0.1646 for DeepSeek-Chat, with Citation Validity of 1.0000 for both. An external validation on DRCD further supports this signal separation, particularly for Qwen3.5-Flash. These results suggest that valid citation IDs should be interpreted as format-level diagnostics, not as sufficient evidence of grounding.
+
+\keywords{Retrieval-augmented generation \and Citation evaluation \and Evidence grounding \and Chinese question answering}
+\end{abstract}
+
+\input{sections/01_introduction}
+\input{sections/02_related_work}
+\input{sections/03_setup}
+\input{sections/04_results}
+\input{sections/05_analysis}
+\input{sections/07_conclusion}
+\input{sections/06_limitations}
+
+\bibliographystyle{splncs04}
+\bibliography{references}
+
+\end{document}

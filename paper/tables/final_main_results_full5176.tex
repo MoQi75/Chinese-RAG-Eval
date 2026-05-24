@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\caption{Main results on ChronoQA full set under three evidence settings. Ref. denotes Ref-Contain, F1 denotes Char-F1, Cit. Pres. denotes Citation Presence, Cit. Valid. denotes Citation Validity, and Abst. denotes Abstention Rate.}
+\label{tab:main-results-full5176}
+\small
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{ccccccc}
+\toprule
+Model & Setting & Ref. & F1 & Cit. Pres. & Cit. Valid. & Abst. \\
+\midrule
+Qwen3.5-Flash & clean & 0.7347 & 0.2648 & 0.9975 & 1.0000 & 0.0898 \\
+Qwen3.5-Flash & no-evidence & 0.0000 & 0.0123 & 0.1580 & 0.8420 & 1.0000 \\
+Qwen3.5-Flash & controlled-noisy & 0.0288 & 0.0405 & 0.5313 & 1.0000 & 0.9994 \\
+DeepSeek-Chat & clean & 0.6801 & 0.2486 & 0.9988 & 0.9998 & 0.0736 \\
+DeepSeek-Chat & no-evidence & 0.0000 & 0.0090 & 0.0000 & 1.0000 & 0.9986 \\
+DeepSeek-Chat & controlled-noisy & 0.0485 & 0.0551 & 0.1646 & 1.0000 & 0.9988 \\
+\bottomrule
+\end{tabular}
+\renewcommand{\arraystretch}{1}
+\end{table}

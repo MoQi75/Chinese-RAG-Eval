@@ -1,0 +1,70 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environments
+.venv/
+venv/
+env/
+
+# Data and outputs
+data/raw/**
+data/processed/**
+outputs/**
+
+# Keep directory structure
+!data/
+!data/raw/
+!data/raw/.gitkeep
+!data/processed/
+!data/processed/.gitkeep
+!outputs/
+!outputs/generations/
+!outputs/generations/.gitkeep
+!outputs/evaluations/
+!outputs/evaluations/.gitkeep
+!outputs/tables/
+!outputs/tables/.gitkeep
+!outputs/figures/
+!outputs/figures/.gitkeep
+
+# Local secrets
+.env
+.env.*
+*.key
+*api_key*
+*secret*
+
+# LaTeX build artifacts
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.log
+paper/*.out
+paper/*.synctex.gz
+paper/*.toc
+paper/*.lof
+paper/*.lot
+
+# Generated/intermediate paper artifacts
+paper/main_page*.png
+paper/figures/*.png
+paper/bib.exe
+paper/bib.txt
+paper/llncsdoc.pdf
+
+# Local exploratory artifacts
+docs/
+fig/
+notebooks/
+/references.bib
+
+# Local archives and drafts
+*.zip
+paper_draft.md
+paper_outline.md

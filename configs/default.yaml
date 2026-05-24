@@ -1,0 +1,42 @@
+dataset_name: chronoqa
+raw_data_dir: data/raw/chronoqa
+processed_output: data/processed/chronoqa_pilot.jsonl
+pilot_size: 500
+
+download:
+  enabled: true
+  source_type: auto
+  urls: []
+  hf_dataset: ""
+  github_repo: "czy1999/ChronoQA"
+
+data:
+  dataset_name: chronoqa
+  raw_data_dir: data/raw/chronoqa
+  raw_dir: data/raw
+  processed_dir: data/processed
+  processed_output: data/processed/chronoqa_pilot.jsonl
+  rag_inputs_path: data/processed/chronoqa_pilot.jsonl
+  pilot_size: 500
+
+project:
+  name: chinese-rag-eval
+  seed: 42
+
+generation:
+  prompt_path: prompts/rag_answer.txt
+  output_path: outputs/generations/baseline_generations.jsonl
+  generator_name: placeholder_generator
+  max_examples: 20
+
+evaluation:
+  judge_prompt_path: prompts/llm_judge.txt
+  output_path: outputs/evaluations/baseline_evaluations.jsonl
+  metrics:
+    - exact_match
+    - token_f1
+    - citation_overlap
+
+analysis:
+  tables_dir: outputs/tables
+  figures_dir: outputs/figures

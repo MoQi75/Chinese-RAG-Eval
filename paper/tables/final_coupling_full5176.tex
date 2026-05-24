@@ -1,0 +1,23 @@
+\begin{table}[!htbp]
+\centering
+\caption{Citation behavior in abstention and non-abstention responses on ChronoQA. Cit.@Abst. and Cit.@NonAbst. denote Citation Presence conditioned on abstention and non-abstention responses, respectively.}
+\label{tab:coupling-full5176}
+\small
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{cccccccc}
+\toprule
+Model & Setting & Abstention & Citation & Cit. w/ Abst. & Cit. w/o Abst. & Cit.@Abst. & Cit.@NonAbst. \\
+\midrule
+Qwen3.5-Flash & clean & 0.0898 & 0.9975 & 0.0883 & 0.9092 & 0.9828 & 0.9989 \\
+Qwen3.5-Flash & no-evidence & 1.0000 & 0.1580 & 0.1580 & 0.0000 & 0.1580 & \mbox{-{}-} \\
+Qwen3.5-Flash & controlled-noisy & 0.9994 & 0.5313 & 0.5307 & 0.0006 & 0.5310 & 1.0000 \\
+DeepSeek-Chat & clean & 0.0736 & 0.9988 & 0.0724 & 0.9264 & 0.9843 & 1.0000 \\
+DeepSeek-Chat & no-evidence & 0.9986 & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 0.0000 \\
+DeepSeek-Chat & controlled-noisy & 0.9988 & 0.1646 & 0.1634 & 0.0012 & 0.1636 & 1.0000 \\
+\bottomrule
+\end{tabular}
+}
+\renewcommand{\arraystretch}{1}
+\end{table}
