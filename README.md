@@ -1,6 +1,6 @@
 # Valid Citations, Weak Grounding
 
-This repository contains the code and paper source for:
+This repository contains the code for:
 
 **Valid Citations, Weak Grounding: Disentangling Evaluation Signals in Chinese RAG**
 
@@ -12,20 +12,23 @@ The project studies whether citation presence and citation identifier validity c
 
 The paper argues that Citation Validity is a useful format-level diagnostic, but valid citation identifiers are not sufficient evidence that the cited passages semantically support the generated answer.
 
+## Abstract
+
+Evaluation of retrieval-augmented generation (RAG) often treats citation presence and citation identifier validity as automatic reliability signals. However, valid citation IDs may capture format compliance rather than evidence grounding. This paper presents a diagnostic study of this gap in Chinese RAG by disentangling answer matching, abstention, citation presence, and citation validity. We evaluate Qwen3.5-Flash and DeepSeek-Chat on the full 5,176-example ChronoQA split under clean, no-evidence, and controlled-noisy settings. The controlled-noisy setting preserves the question, prompt format, and legal passage ID space, while replacing the evidence content with mismatched passages. Both models answer and cite frequently under clean evidence and mostly abstain when no evidence is provided. Under controlled-noisy evidence, however, both models still almost always abstain, and when citation markers are produced they are formally valid. Citation Presence reaches 0.5313 for Qwen3.5-Flash and 0.1646 for DeepSeek-Chat, with Citation Validity of 1.0000 for both. An external validation on DRCD further supports this signal separation, particularly for Qwen3.5-Flash. These results suggest that valid citation IDs should be interpreted as format-level diagnostics rather than direct evidence of grounding.
+
 ## Repository Layout
 
 ```text
 configs/              Experiment configuration
 data/                 Local raw and processed data directories (ignored)
 outputs/              Local generations, evaluations, and tables (ignored)
-paper/                LNCS paper source, references, tables, and figures
 prompts/              Prompt templates
 scripts/              Data preparation, generation, evaluation, and analysis scripts
 src/                  Shared Python utilities
 requirements.txt      Python dependencies
 ```
 
-Large datasets, model generations, evaluation outputs, and derived result tables are intentionally excluded from version control. The committed `paper/tables/*.tex` and `paper/figures/*.jpg` files are the lightweight paper artifacts needed to build the manuscript.
+Large datasets, model generations, evaluation outputs, derived result tables, and local paper source files are intentionally excluded from version control. The repository is intended for code release and reproducibility scaffolding without API keys or generated experiment artifacts.
 
 ## Setup
 
@@ -61,16 +64,11 @@ python scripts/analyze_abstention_citation_coupling.py --help
 
 The scripts write to `outputs/`, which is ignored by Git.
 
-## Paper
+## Main Conclusion
 
-The LNCS paper source is in `paper/`.
+This study examined the gap between valid citations and weak evidence grounding in Chinese retrieval-augmented generation. Using the full 5,176-example ChronoQA split, we evaluated Qwen3.5-Flash and DeepSeek-Chat under clean, no-evidence, and controlled-noisy settings, with DRCD serving as an external validation set. The main finding is that citation-format behavior can separate sharply from answer matching and abstention behavior: under controlled-noisy evidence, the models almost always abstain and answer matching is low, but they can still produce formally valid citations because legal passage identifiers remain available in the prompt.
 
-```bash
-cd paper
-latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
-```
-
-The repository includes `llncs.cls`, `splncs04.bst`, paper figures, table `.tex` files, and `references.bib` so the manuscript can be rebuilt from source.
+Citation Validity remains useful as a format-level diagnostic, but valid citation identifiers do not by themselves establish evidence grounding. Chinese RAG evaluation should separately report answer-side metrics, abstention, Citation Presence, Citation Validity, and, where possible, semantic support judgments.
 
 ## Version-Control Policy
 
@@ -79,7 +77,7 @@ The `.gitignore` excludes:
 - API keys and local environment files
 - raw and processed datasets
 - model generations, evaluations, and result outputs
-- LaTeX build artifacts
+- local paper source and LaTeX build artifacts
 - exploratory notebooks, draft notes, and local figure sources
 
 Before publishing, run:

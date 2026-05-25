@@ -52,6 +52,7 @@ paper/*.lof
 paper/*.lot
 
 # Generated/intermediate paper artifacts
+paper/**
 paper/main_page*.png
 paper/figures/*.png
 paper/bib.exe

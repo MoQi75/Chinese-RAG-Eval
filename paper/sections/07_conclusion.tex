@@ -1,5 +1,0 @@
-\section{Conclusion}
-
-This study examined the gap between valid citations and weak evidence grounding in Chinese retrieval-augmented generation. Using the full 5,176-example ChronoQA split, we evaluated Qwen3.5-Flash and DeepSeek-Chat under clean, no-evidence, and controlled-noisy settings, with DRCD used only as an external validation set. The main finding is that citation-format behavior can separate sharply from answer matching and abstention behavior: under controlled-noisy evidence, the models almost always abstain and answer matching is low, but they can still produce formally valid citations because legal passage identifiers remain available in the prompt.
-
-The implication is that Citation Validity remains useful as a format-level diagnostic, but valid citation identifiers are not sufficient evidence of grounding. Chinese RAG evaluation should separately report answer-side metrics, abstention, Citation Presence, Citation Validity, and, where possible, semantic support judgments. Future work can extend this diagnostic setup with human or model-assisted judgments of semantic support.
